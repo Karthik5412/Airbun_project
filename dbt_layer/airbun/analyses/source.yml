@@ -1,0 +1,11 @@
+version : 2
+
+sources:
+  - name: bronze
+    database: airbun
+    schema: bronze
+    tables:
+      - name: bookings
+        external:
+          type: delta
+          location: "/Volumes/airbun/bronze/bookings/data/"
