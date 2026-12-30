@@ -1,0 +1,25 @@
+{{config(
+  materialized = 'incremental',
+  unique_key = 'listing_id',
+  strategy = 'merge',
+  on_schema_change = "append_new_columns"
+)}}
+
+
+select 
+  listing_id,
+  host_id,
+  {{low_case('property_type')}} as property_type,
+  {{low_case('room_type')}} as room_type,
+  replace({{low_case('city')}}, ' ', '_')as city,
+  {{low_case('country')}} as country,
+  accommodates,
+  bedrooms,
+  bathrooms,
+  price_per_night,
+  coalesce(load_at, current_timestamp()) as load_at
+from {{ source('_bronze', 'listings_view') }}
+
+{% if is_incremental() %}
+  where load_at > (select max(coalesce(load_at, '1900-01-01 00:00:00')) from {{ this }})
+{% endif %}

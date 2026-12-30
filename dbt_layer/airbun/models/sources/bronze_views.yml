@@ -1,0 +1,19 @@
+version : 2
+
+sources:
+  - name : _bronze
+    description : These are views which we are created for volumes
+    database : airbun
+    schema : _bronze
+    tables :
+      
+      - name : bookings_view
+
+      - name : hosts_view
+
+      - name : listings_view
+
+
+
+
+

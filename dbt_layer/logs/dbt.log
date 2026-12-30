@@ -72,3 +72,18 @@ Happy modeling!
 [0m13:47:57.818506 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000222A6E616D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000222A7F271A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000222A7785220>]}
 [0m13:47:57.827874 [debug] [MainThread]: Flushing usage events
 [0m13:47:59.744810 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:32:29.678187 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF1075DCD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF1397B6E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF1397A9F0>]}
+
+
+============================== 18:32:29.716484 | 73867cfd-fc6d-4ba4-9c1b-fd48d5ba4e90 ==============================
+[0m18:32:29.716484 [info ] [MainThread]: Running with dbt=1.12.8
+[0m18:32:29.716484 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\kkuri\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt compile', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m18:32:29.716484 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path D:\airbun_project\dbt_layer\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:32:29.716484 [debug] [MainThread]: Command `dbt compile` failed at 18:32:29.716484 after 0.30 seconds
+[0m18:32:29.723114 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF1075DCD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF15D9FA70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DF11EBC740>]}
+[0m18:32:29.723114 [debug] [MainThread]: Flushing usage events
+[0m18:32:31.187525 [debug] [MainThread]: An error was encountered while trying to flush usage events
