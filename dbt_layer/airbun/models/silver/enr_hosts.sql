@@ -29,3 +29,4 @@ FROM {{source("_bronze","hosts_view")}}
 {% if is_incremental() %}
   WHERE created_at >= (SELECT max(coalesce(created_at, '1900-01-01 00:00:00')) FROM {{this}})
 {% endif %}
+QUALIFY ROW_NUMBER() OVER (PARTITION BY host_id ORDER BY host_id DESC) = 1

@@ -33,3 +33,4 @@ FROM {{ source('_bronze', 'bookings_view') }} as s
 {% if is_incremental() %}
 WHERE s.created_at >= (SELECT max(coalesce(t.created_at, '1900-01-01 00:00:00')) FROM {{ this }} as t)
 {% endif %}
+QUALIFY ROW_NUMBER() OVER (PARTITION BY booking_id ORDER BY booking_id DESC) = 1

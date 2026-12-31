@@ -24,3 +24,4 @@ from {{ source('_bronze', 'listings_view') }}
 {% if is_incremental() %}
   where created_at >= (select max(coalesce(created_at, '1900-01-01 00:00:00')) from {{ this }})
 {% endif %}
+QUALIFY ROW_NUMBER() OVER (PARTITION BY listing_id ORDER BY listing_id DESC) = 1
