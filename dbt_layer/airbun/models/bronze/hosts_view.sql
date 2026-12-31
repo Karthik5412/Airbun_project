@@ -4,6 +4,6 @@
 )}}
 
 SELECT 
-  *,
-  _rescued_data as load_at
+  * except( _rescued_data)
 FROM delta.`/Volumes/airbun/bronze/hosts/data/`
+QUALIFY ROW_NUMBER() OVER (PARTITION BY host_id ORDER BY host_id ASC) = 1

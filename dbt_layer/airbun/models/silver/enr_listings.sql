@@ -17,9 +17,10 @@ select
   bedrooms,
   bathrooms,
   price_per_night,
-  coalesce(load_at, current_timestamp()) as load_at
+  created_at,
+  current_timestamp() as load_at
 from {{ source('_bronze', 'listings_view') }}
 
 {% if is_incremental() %}
-  where load_at > (select max(coalesce(load_at, '1900-01-01 00:00:00')) from {{ this }})
+  where created_at >= (select max(coalesce(created_at, '1900-01-01 00:00:00')) from {{ this }})
 {% endif %}

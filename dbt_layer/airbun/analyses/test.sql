@@ -1,2 +1,2 @@
-select * from 
-{{source("bronze", "bookings")}}
+select count(*) from 
+airbun._bronze.hosts_view
