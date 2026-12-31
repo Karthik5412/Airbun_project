@@ -3,4 +3,4 @@
 -- group by booking_id
 -- Order by booking_id desc
 
-select count(*) from airbun._bronze.bookings_view
+select * from airbun.silver.enr_bookings
