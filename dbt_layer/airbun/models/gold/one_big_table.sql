@@ -3,7 +3,8 @@ config(
     materialized='incremental',
     schema='gold',
     unique_key='booking_id',
-    incremental_strategy='merge'
+    incremental_strategy='merge',
+    add_new_columns=True
 )
 }}
 
@@ -16,7 +17,7 @@ config(
   
   {
     "table" : "AIRBUN.SILVER.ENR_LISTINGS",
-    "columns" : "l.* except(listing_id,host_id,created_at, load_at)",
+    "columns" : "l.* except(listing_id,created_at, load_at)",
     "alias" : "l",
     "join_clause" : "b.listing_id = l.listing_id"
   },
