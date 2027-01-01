@@ -1,7 +1,16 @@
+{{
+config(
+    materialized='incremental',
+    schema='gold',
+    unique_key='booking_id',
+    incremental_strategy='merge'
+)
+}}
+
 {% set configurations = [
   {
     "table" : "AIRBUN.SILVER.ENR_BOOKINGS",
-    "columns" : "b.* except(created_at,load_at)",
+    "columns" : "b.* except(created_at)",
     "alias" : "b"
   },
   
@@ -31,3 +40,7 @@ FROM
     {{ con["table"]}} as {{ con["alias"]}}
   {%endif%}
   {% endfor %}
+{% if is_incremental() %}
+
+WHERE b.load_at > (SELECT MAX(load_at) FROM {{ this }})
+{% endif %}
