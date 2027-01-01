@@ -14,4 +14,4 @@
 -- order by total_bookings desc
 
 
-select * from {{ref("enr_bookings")}}
+select * from {{ref("one_big_table")}}

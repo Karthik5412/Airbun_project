@@ -1,6 +1,7 @@
 {{
   config(
-    materialialized = "ephemeral",
+    materialized = "ephemeral",
+    schema = "gold"
   )
 }}
 
