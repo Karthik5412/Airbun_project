@@ -1,9 +1,11 @@
-{{config(
+{{config
+  (
   materialized = 'incremental',
   unique_key = 'host_id',
   strategy = 'merge',
   on_schema_change = "append_new_columns"
-)}}
+  )
+}}
 
 
 SELECT 

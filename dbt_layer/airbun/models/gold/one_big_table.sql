@@ -4,7 +4,7 @@ config(
     schema='gold',
     unique_key='booking_id',
     incremental_strategy='merge',
-    add_new_columns=True
+    on_schema_change='add_new_columns'
 )
 }}
 
