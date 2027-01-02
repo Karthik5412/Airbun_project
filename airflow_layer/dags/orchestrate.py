@@ -15,7 +15,36 @@ def orchestrate():
     cwd = "/opt/airflow/airbun",
     bash_command = 'dbt source freshness'
   )
-    
-  rm_uw_dir() >> src_fresh
+  
+  bronze_layer = BashOperator(
+    task_id = "bronze_models",
+    cwd = "/opt/airflow/airbun",
+    bash_command = "dbt run --select bronze"
+  )
+  
+  silver_layer = BashOperator(
+    task_id = "silver_models",
+    cwd = "/opt/airflow/airbun",
+    bash_command = "dbt run --select silver"
+  )
+  
+  gold_layer = BashOperator(
+    task_id = "gold_models",
+    cwd = "/opt/airflow/airbun",
+    bash_command = "dbt run --select gold"
+  )
+  
+  star = BashOperator(
+    task_id = "gold_ephemeral_models",
+    cwd = "/opt/airflow/airbun",
+    bash_command = "dbt run --select models/gold/star_schema"
+  )
+  
+  check = BashOperator(
+    task_id = "completion_flag",
+    bash_command= "echo 'All Done! :)'"
+  )
+
+  rm_uw_dir() >> src_fresh >> bronze_layer >> silver_layer >> [gold_layer , star] >> check 
   
 orchestrate()
