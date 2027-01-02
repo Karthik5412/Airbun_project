@@ -1,17 +1,21 @@
 from airflow.sdk import dag, task
+from airflow.operators.bash import BashOperator
+
 
 @dag 
 def orchestrate():
   
   
-  @task.python 
-  def task1():
-    return "Padding" 
+  @task.bash 
+  def rm_uw_dir():
+    return "rm -rf /opt/airflow/airbun/target && rm -rf /opt/airflow/airbun/logs" 
   
-  @task.bash
-  def task2():
-    return "rm -rf /opt/airflow/airbun/target && cd /opt/airflow/airbun && dbt run --project-dir /opt/airflow/airbun" 
+  src_fresh = BashOperator(
+    task_id = 'dbt_source_freshness',
+    cwd = "/opt/airflow/airbun",
+    bash_command = 'dbt source freshness'
+  )
     
-  task1() >> task2() 
+  rm_uw_dir() >> src_fresh
   
 orchestrate()
